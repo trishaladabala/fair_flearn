@@ -35,9 +35,16 @@ parser.add_argument('--u',
                       'default: 0.01;'),
                 type=float,
                 default=0.01)
+parser.add_argument('--seed',
+                help='random seed for dataset sampling',
+                type=int,
+                default=None)
 parser.set_defaults(iid=False)
 
 args = parser.parse_args()
+
+if args.seed is not None:
+    random.seed(args.seed)
 
 print('------------------------------')
 print('sampling data')
@@ -75,7 +82,6 @@ for f in files:
 
         indices = [i for i in range(tot_num_samples)]
         new_indices = random.sample(indices, num_new_samples)
-        # TODO: seed this random
 
         users = [str(i+new_user_count) for i in range(num_new_users)]
 

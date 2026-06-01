@@ -3,7 +3,8 @@ import argparse
 import importlib
 import random
 import os
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 from flearn.utils.model_utils import read_data
 
 # GLOBAL PARAMETERS
@@ -74,11 +75,11 @@ def read_options():
     parser.add_argument('--sampling',
                     help='client sampling methods',
                     type=int,
-                    default='5') # uniform sampling + weighted average
+                    default=5) # uniform sampling + weighted average
     parser.add_argument('--q',
                     help='reweighting factor',
                     type=float,
-                    default='0.0') # no weighting, the same as fedavg
+                    default=0.0) # no weighting, the same as fedavg
     parser.add_argument('--output',
                     help='file to save the final accuracy across all devices',
                     type=str,
